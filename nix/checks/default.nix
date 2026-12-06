@@ -23,9 +23,7 @@ let
   lintCheck = lint.mkCheck {
     src = npmLibrary.src;
     name = "timer-lint";
-    npmDependencies = npmLibrary.npmDependencies // {
-      inherit nodejs;
-    };
+    setup = npmLibrary.setupDependencies;
   };
 in
 {
